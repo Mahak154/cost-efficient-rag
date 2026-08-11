@@ -1,0 +1,18 @@
+# Secrets and local environment
+.env
+*.key
+*.pem
+
+# Local vector-store files and caches
+data/lancedb/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# Runtime output (the committed evidence snapshots remain under evidence/)
+logs/*.jsonl
+
+# OS/editor artifacts
+.DS_Store
+.vscode/
+.idea/
