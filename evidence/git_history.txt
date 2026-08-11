@@ -1,0 +1,3 @@
+[33m3740016[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m Document architecture results and cost trade-offs
+[33m24ee62b[m Add reproducible corpus and evaluation evidence
+[33m7f33803[m Implement embedded LanceDB RAG service
