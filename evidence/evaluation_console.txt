@@ -1,0 +1,64 @@
+{
+  "retrieval": {
+    "k": 5,
+    "evaluated_questions": 22,
+    "recall_at_k": 1.0,
+    "hit_rate_at_k": 1,
+    "mrr": 0.9773,
+    "ndcg_at_k": 0.9832,
+    "context_precision": 0.2,
+    "relevance_definition": "A retrieved chunk is relevant iff its deterministic chunk_id belongs to the document pre-labelled for that question. All chunks in the short labelled document are considered relevant."
+  },
+  "answer_quality": {
+    "judge_model": "gpt-5-mini",
+    "judge_scale": "1-5; mean divided by 5 is reported as a 0-1 score.",
+    "faithfulness": 0.9636,
+    "answer_relevance": 1.0,
+    "em": 0.0,
+    "f1": 0.2479,
+    "answerable_questions": 22,
+    "abstention_accuracy": 1,
+    "abstention_cases": 2
+  },
+  "latency": {
+    "samples": 120,
+    "warm_cache": true,
+    "retrieval_p50_ms": 13.16,
+    "retrieval_p95_ms": 18.0,
+    "end_to_end_p95_ms": 8493.86
+  },
+  "cost_comparison": {
+    "scope": "Storage/serving only; excludes embeddings, LLM tokens, data transfer, and labor.",
+    "assumptions": {
+      "embedding_dimension": 768,
+      "managed_baseline": "Legacy Pinecone p1.x1 pods, 1M 768-dimensional vectors per pod, $0.096/pod-hour, 730 h/month.",
+      "lancedb_hosting": "Illustrative single-region self-hosted VM + block storage + 20% backup allowance: $8/$15/$72 at 100K/1M/10M vectors."
+    },
+    "rows": [
+      {
+        "vectors": 100000,
+        "lancedb_embedded_hosting_usd_month": 8.0,
+        "managed_pinecone_p1_x1_usd_month": 70.08,
+        "managed_pods": 1,
+        "savings_usd_month": 62.08,
+        "savings_percent": 88.6
+      },
+      {
+        "vectors": 1000000,
+        "lancedb_embedded_hosting_usd_month": 15.0,
+        "managed_pinecone_p1_x1_usd_month": 70.08,
+        "managed_pods": 1,
+        "savings_usd_month": 55.08,
+        "savings_percent": 78.6
+      },
+      {
+        "vectors": 10000000,
+        "lancedb_embedded_hosting_usd_month": 72.0,
+        "managed_pinecone_p1_x1_usd_month": 700.8,
+        "managed_pods": 10,
+        "savings_usd_month": 628.8,
+        "savings_percent": 89.7
+      }
+    ]
+  }
+}

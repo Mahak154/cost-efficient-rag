@@ -1,0 +1,10 @@
+{
+  "files_seen": 7,
+  "chunks_prepared": 7,
+  "rows_inserted": 0,
+  "rows_updated": 7,
+  "table_row_count": 7,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_dimension": 384,
+  "elapsed_ms": 1337.68
+}

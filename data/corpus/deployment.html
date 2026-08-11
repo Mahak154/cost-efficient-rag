@@ -1,0 +1,5 @@
+<!doctype html><html><head><title>Platform Deployment Guide</title></head><body>
+<h1>Platform Deployment Guide</h1>
+<p>The production API health endpoint is <code>/health</code>. The API autoscaler adds capacity when average CPU utilization exceeds 65 percent for five minutes. All new releases use blue-green deployment.</p>
+<p>During a blue-green release, traffic moves to the new environment only after smoke tests pass. Roll back to the previous environment if the five-minute error rate exceeds 3 percent or if the health endpoint fails twice in succession.</p>
+</body></html>

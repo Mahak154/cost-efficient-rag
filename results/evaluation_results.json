@@ -1,0 +1,2192 @@
+{
+  "run_metadata": {
+    "questions": 24,
+    "top_k": 5,
+    "latency_repeats": 5,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_dimension": 384,
+    "generator_model": "gpt-5-mini"
+  },
+  "retrieval": {
+    "k": 5,
+    "evaluated_questions": 22,
+    "recall_at_k": 1.0,
+    "hit_rate_at_k": 1,
+    "mrr": 0.9773,
+    "ndcg_at_k": 0.9832,
+    "context_precision": 0.2,
+    "relevance_definition": "A retrieved chunk is relevant iff its deterministic chunk_id belongs to the document pre-labelled for that question. All chunks in the short labelled document are considered relevant."
+  },
+  "answer_quality": {
+    "judge_model": "gpt-5-mini",
+    "judge_scale": "1-5; mean divided by 5 is reported as a 0-1 score.",
+    "faithfulness": 0.9636,
+    "answer_relevance": 1.0,
+    "em": 0.0,
+    "f1": 0.2479,
+    "answerable_questions": 22,
+    "abstention_accuracy": 1,
+    "abstention_cases": 2
+  },
+  "latency": {
+    "samples": 120,
+    "warm_cache": true,
+    "retrieval_p50_ms": 13.16,
+    "retrieval_p95_ms": 18.0,
+    "end_to_end_p95_ms": 8493.86
+  },
+  "cost_comparison": {
+    "scope": "Storage/serving only; excludes embeddings, LLM tokens, data transfer, and labor.",
+    "assumptions": {
+      "embedding_dimension": 768,
+      "managed_baseline": "Legacy Pinecone p1.x1 pods, 1M 768-dimensional vectors per pod, $0.096/pod-hour, 730 h/month.",
+      "lancedb_hosting": "Illustrative single-region self-hosted VM + block storage + 20% backup allowance: $8/$15/$72 at 100K/1M/10M vectors."
+    },
+    "rows": [
+      {
+        "vectors": 100000,
+        "lancedb_embedded_hosting_usd_month": 8.0,
+        "managed_pinecone_p1_x1_usd_month": 70.08,
+        "managed_pods": 1,
+        "savings_usd_month": 62.08,
+        "savings_percent": 88.6
+      },
+      {
+        "vectors": 1000000,
+        "lancedb_embedded_hosting_usd_month": 15.0,
+        "managed_pinecone_p1_x1_usd_month": 70.08,
+        "managed_pods": 1,
+        "savings_usd_month": 55.08,
+        "savings_percent": 78.6
+      },
+      {
+        "vectors": 10000000,
+        "lancedb_embedded_hosting_usd_month": 72.0,
+        "managed_pinecone_p1_x1_usd_month": 700.8,
+        "managed_pods": 10,
+        "savings_usd_month": 628.8,
+        "savings_percent": 89.7
+      }
+    ]
+  },
+  "per_question": [
+    {
+      "id": "q01",
+      "question": "Is multi-factor authentication required for company systems?",
+      "relevant_source": "security_policy.md",
+      "gold_answers": [
+        "yes"
+      ],
+      "source_type": "md",
+      "response": {
+        "answer": "Yes \u2014 all workforce members must use multi-factor authentication for company systems [CHUNK 9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c].",
+        "no_relevant_context": false,
+        "citations": [
+          {
+            "chunk_id": "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+            "source": "data/corpus/security_policy.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.57467,
+            "excerpt": "Identity and Access Policy All workforce members must use multi-factor authentication for company systems. Passwords must contain at least 12 characters and may not be shared. Shared accounts are prohibited; approved service accounts must have an owner recorded in the access register. Session tokens expire after eight hours of inactivity. Privileged access i"
+          },
+          {
+            "chunk_id": "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+            "source": "data/corpus/vendor_management.pdf",
+            "page": 1,
+            "chunk_index": 0,
+            "score": 0.2537,
+            "excerpt": "Vendor Management Standard Vendors that process confidential data require a security review before onboarding. Critical vendors must provide an annual SOC 2 Type II report or equivalent evidence. The procurement owner reviews vendor risk at least once every 12 months. Contracts must include a 30-day breach-notification obligation and a data-return clause."
+          },
+          {
+            "chunk_id": "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+            "source": "data/corpus/data_retention.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.12554,
+            "excerpt": "Data Retention Standard Application logs are retained for 30 days in the central logging platform. Encrypted production database backups are retained for 35 days. Backup restore tests are performed every quarter by the platform team. On a verified deletion request, user profile data is removed from active systems within 30 days unless a legal hold applies. S"
+          },
+          {
+            "chunk_id": "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f",
+            "source": "data/corpus/pricing.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.12422,
+            "excerpt": "Collaboration Product Price Guide The Team plan costs $24 per seat per month when billed annually. It includes shared workspaces, standard support, and up to 25 projects. The Business plan costs $44 per seat per month when billed annually. Business adds single sign-on, audit exports, and unlimited projects. Customers paying annually receive a 20 percent disc"
+          },
+          {
+            "chunk_id": "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a",
+            "source": "data/corpus/benefits.html",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.11408,
+            "excerpt": "People Benefits People Benefits Handbook Each employee receives an annual wellbeing allowance of $750. Eligible expenses include fitness, mindfulness programs, and ergonomic equipment. Claims must be submitted by December 15. New parents receive 16 weeks of paid parental leave. Remote employees can claim a one-time $500 home-office equipment stipend after co"
+          }
+        ],
+        "metrics": {
+          "retrieval_ms": 15.79,
+          "generation_ms": 5117.51,
+          "total_ms": 5133.43,
+          "retrieved_chunk_count": 5,
+          "prompt_tokens": 810,
+          "completion_tokens": 257,
+          "total_tokens": 1067,
+          "generator_model": "gpt-5-mini"
+        }
+      },
+      "retrieved_ids": [
+        "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+        "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+        "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+        "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f",
+        "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a"
+      ],
+      "relevant_chunk_ids": [
+        "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c"
+      ],
+      "metrics": {
+        "id": "q01",
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "context_precision": 0.2,
+        "em": 0.0,
+        "f1": 0.16666666666666669
+      },
+      "judge": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "rationale": "The provided evidence (CHUNK 9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c) explicitly states: \u201cAll workforce members must use multi-factor authentication for company systems.\u201d The answer directly reflects this statement and is fully supported by the evidence."
+      }
+    },
+    {
+      "id": "q02",
+      "question": "What is the minimum password length?",
+      "relevant_source": "security_policy.md",
+      "gold_answers": [
+        "12 characters"
+      ],
+      "source_type": "md",
+      "response": {
+        "answer": "The minimum password length is 12 characters [CHUNK 9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c].",
+        "no_relevant_context": false,
+        "citations": [
+          {
+            "chunk_id": "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+            "source": "data/corpus/security_policy.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.50949,
+            "excerpt": "Identity and Access Policy All workforce members must use multi-factor authentication for company systems. Passwords must contain at least 12 characters and may not be shared. Shared accounts are prohibited; approved service accounts must have an owner recorded in the access register. Session tokens expire after eight hours of inactivity. Privileged access i"
+          },
+          {
+            "chunk_id": "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+            "source": "data/corpus/data_retention.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.24719,
+            "excerpt": "Data Retention Standard Application logs are retained for 30 days in the central logging platform. Encrypted production database backups are retained for 35 days. Backup restore tests are performed every quarter by the platform team. On a verified deletion request, user profile data is removed from active systems within 30 days unless a legal hold applies. S"
+          },
+          {
+            "chunk_id": "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+            "source": "data/corpus/vendor_management.pdf",
+            "page": 1,
+            "chunk_index": 0,
+            "score": 0.12898,
+            "excerpt": "Vendor Management Standard Vendors that process confidential data require a security review before onboarding. Critical vendors must provide an annual SOC 2 Type II report or equivalent evidence. The procurement owner reviews vendor risk at least once every 12 months. Contracts must include a 30-day breach-notification obligation and a data-return clause."
+          },
+          {
+            "chunk_id": "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f",
+            "source": "data/corpus/pricing.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.11317,
+            "excerpt": "Collaboration Product Price Guide The Team plan costs $24 per seat per month when billed annually. It includes shared workspaces, standard support, and up to 25 projects. The Business plan costs $44 per seat per month when billed annually. Business adds single sign-on, audit exports, and unlimited projects. Customers paying annually receive a 20 percent disc"
+          },
+          {
+            "chunk_id": "19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901",
+            "source": "data/corpus/incident_response.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.0974,
+            "excerpt": "Incident Response Runbook A severity P1 incident is one that causes a complete outage of a customer-facing production service or a confirmed material security breach. The on-call engineer must acknowledge a P1 alert within 15 minutes and assign an Incident Commander. The Incident Commander coordinates responders and owns the decision log in the incident chan"
+          }
+        ],
+        "metrics": {
+          "retrieval_ms": 29.88,
+          "generation_ms": 4964.9,
+          "total_ms": 4994.91,
+          "retrieved_chunk_count": 5,
+          "prompt_tokens": 845,
+          "completion_tokens": 316,
+          "total_tokens": 1161,
+          "generator_model": "gpt-5-mini"
+        }
+      },
+      "retrieved_ids": [
+        "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+        "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+        "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+        "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f",
+        "19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901"
+      ],
+      "relevant_chunk_ids": [
+        "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c"
+      ],
+      "metrics": {
+        "id": "q02",
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "context_precision": 0.2,
+        "em": 0.0,
+        "f1": 0.5
+      },
+      "judge": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "rationale": "The cited evidence (CHUNK 9f90bf1...) explicitly states: \"Passwords must contain at least 12 characters,\" which directly supports the answer that the minimum password length is 12 characters. No other unsupported claims are present."
+      }
+    },
+    {
+      "id": "q03",
+      "question": "Are shared accounts allowed?",
+      "relevant_source": "security_policy.md",
+      "gold_answers": [
+        "no"
+      ],
+      "source_type": "md",
+      "response": {
+        "answer": "No \u2014 shared accounts are prohibited [CHUNK 9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c].  \nPasswords may not be shared, and approved service accounts must have an owner recorded in the access register [CHUNK 9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c].",
+        "no_relevant_context": false,
+        "citations": [
+          {
+            "chunk_id": "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+            "source": "data/corpus/security_policy.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.52171,
+            "excerpt": "Identity and Access Policy All workforce members must use multi-factor authentication for company systems. Passwords must contain at least 12 characters and may not be shared. Shared accounts are prohibited; approved service accounts must have an owner recorded in the access register. Session tokens expire after eight hours of inactivity. Privileged access i"
+          },
+          {
+            "chunk_id": "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f",
+            "source": "data/corpus/pricing.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.21565,
+            "excerpt": "Collaboration Product Price Guide The Team plan costs $24 per seat per month when billed annually. It includes shared workspaces, standard support, and up to 25 projects. The Business plan costs $44 per seat per month when billed annually. Business adds single sign-on, audit exports, and unlimited projects. Customers paying annually receive a 20 percent disc"
+          },
+          {
+            "chunk_id": "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a",
+            "source": "data/corpus/benefits.html",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.14504,
+            "excerpt": "People Benefits People Benefits Handbook Each employee receives an annual wellbeing allowance of $750. Eligible expenses include fitness, mindfulness programs, and ergonomic equipment. Claims must be submitted by December 15. New parents receive 16 weeks of paid parental leave. Remote employees can claim a one-time $500 home-office equipment stipend after co"
+          },
+          {
+            "chunk_id": "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+            "source": "data/corpus/data_retention.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.12758,
+            "excerpt": "Data Retention Standard Application logs are retained for 30 days in the central logging platform. Encrypted production database backups are retained for 35 days. Backup restore tests are performed every quarter by the platform team. On a verified deletion request, user profile data is removed from active systems within 30 days unless a legal hold applies. S"
+          },
+          {
+            "chunk_id": "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+            "source": "data/corpus/vendor_management.pdf",
+            "page": 1,
+            "chunk_index": 0,
+            "score": 0.12406,
+            "excerpt": "Vendor Management Standard Vendors that process confidential data require a security review before onboarding. Critical vendors must provide an annual SOC 2 Type II report or equivalent evidence. The procurement owner reviews vendor risk at least once every 12 months. Contracts must include a 30-day breach-notification obligation and a data-return clause."
+          }
+        ],
+        "metrics": {
+          "retrieval_ms": 26.68,
+          "generation_ms": 6571.79,
+          "total_ms": 6598.61,
+          "retrieved_chunk_count": 5,
+          "prompt_tokens": 806,
+          "completion_tokens": 441,
+          "total_tokens": 1247,
+          "generator_model": "gpt-5-mini"
+        }
+      },
+      "retrieved_ids": [
+        "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+        "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f",
+        "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a",
+        "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+        "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870"
+      ],
+      "relevant_chunk_ids": [
+        "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c"
+      ],
+      "metrics": {
+        "id": "q03",
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "context_precision": 0.2,
+        "em": 0.0,
+        "f1": 0.0909090909090909
+      },
+      "judge": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "rationale": "The provided answer directly mirrors CHUNK 9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c, which explicitly states that passwords may not be shared, shared accounts are prohibited, and approved service accounts must have an owner recorded in the access register. All material claims in the answer are supported by the retrieved evidence."
+      }
+    },
+    {
+      "id": "q04",
+      "question": "After how much inactivity do session tokens expire?",
+      "relevant_source": "security_policy.md",
+      "gold_answers": [
+        "eight hours"
+      ],
+      "source_type": "md",
+      "response": {
+        "answer": "Session tokens expire after eight hours of inactivity. [CHUNK 9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c]",
+        "no_relevant_context": false,
+        "citations": [
+          {
+            "chunk_id": "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+            "source": "data/corpus/security_policy.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.52996,
+            "excerpt": "Identity and Access Policy All workforce members must use multi-factor authentication for company systems. Passwords must contain at least 12 characters and may not be shared. Shared accounts are prohibited; approved service accounts must have an owner recorded in the access register. Session tokens expire after eight hours of inactivity. Privileged access i"
+          },
+          {
+            "chunk_id": "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+            "source": "data/corpus/data_retention.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.39863,
+            "excerpt": "Data Retention Standard Application logs are retained for 30 days in the central logging platform. Encrypted production database backups are retained for 35 days. Backup restore tests are performed every quarter by the platform team. On a verified deletion request, user profile data is removed from active systems within 30 days unless a legal hold applies. S"
+          },
+          {
+            "chunk_id": "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a",
+            "source": "data/corpus/benefits.html",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.18952,
+            "excerpt": "People Benefits People Benefits Handbook Each employee receives an annual wellbeing allowance of $750. Eligible expenses include fitness, mindfulness programs, and ergonomic equipment. Claims must be submitted by December 15. New parents receive 16 weeks of paid parental leave. Remote employees can claim a one-time $500 home-office equipment stipend after co"
+          },
+          {
+            "chunk_id": "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0",
+            "source": "data/corpus/deployment.html",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.13733,
+            "excerpt": "Platform Deployment Guide Platform Deployment Guide The production API health endpoint is /health . The API autoscaler adds capacity when average CPU utilization exceeds 65 percent for five minutes. All new releases use blue-green deployment. During a blue-green release, traffic moves to the new environment only after smoke tests pass. Roll back to the previ"
+          },
+          {
+            "chunk_id": "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+            "source": "data/corpus/vendor_management.pdf",
+            "page": 1,
+            "chunk_index": 0,
+            "score": 0.11306,
+            "excerpt": "Vendor Management Standard Vendors that process confidential data require a security review before onboarding. Critical vendors must provide an annual SOC 2 Type II report or equivalent evidence. The procurement owner reviews vendor risk at least once every 12 months. Contracts must include a 30-day breach-notification obligation and a data-return clause."
+          }
+        ],
+        "metrics": {
+          "retrieval_ms": 19.38,
+          "generation_ms": 4210.22,
+          "total_ms": 4229.72,
+          "retrieved_chunk_count": 5,
+          "prompt_tokens": 791,
+          "completion_tokens": 253,
+          "total_tokens": 1044,
+          "generator_model": "gpt-5-mini"
+        }
+      },
+      "retrieved_ids": [
+        "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+        "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+        "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a",
+        "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0",
+        "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870"
+      ],
+      "relevant_chunk_ids": [
+        "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c"
+      ],
+      "metrics": {
+        "id": "q04",
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "context_precision": 0.2,
+        "em": 0.0,
+        "f1": 0.4
+      },
+      "judge": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "rationale": "The provided evidence (CHUNK 9f90bf1...) explicitly states: \"Session tokens expire after eight hours of inactivity.\" The answer exactly matches this statement, so it is fully supported and directly answers the question."
+      }
+    },
+    {
+      "id": "q05",
+      "question": "How quickly must a P1 alert be acknowledged?",
+      "relevant_source": "incident_response.md",
+      "gold_answers": [
+        "15 minutes"
+      ],
+      "source_type": "md",
+      "response": {
+        "answer": "A P1 alert must be acknowledged within 15 minutes [CHUNK 19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901].",
+        "no_relevant_context": false,
+        "citations": [
+          {
+            "chunk_id": "19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901",
+            "source": "data/corpus/incident_response.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.59773,
+            "excerpt": "Incident Response Runbook A severity P1 incident is one that causes a complete outage of a customer-facing production service or a confirmed material security breach. The on-call engineer must acknowledge a P1 alert within 15 minutes and assign an Incident Commander. The Incident Commander coordinates responders and owns the decision log in the incident chan"
+          },
+          {
+            "chunk_id": "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+            "source": "data/corpus/vendor_management.pdf",
+            "page": 1,
+            "chunk_index": 0,
+            "score": 0.28722,
+            "excerpt": "Vendor Management Standard Vendors that process confidential data require a security review before onboarding. Critical vendors must provide an annual SOC 2 Type II report or equivalent evidence. The procurement owner reviews vendor risk at least once every 12 months. Contracts must include a 30-day breach-notification obligation and a data-return clause."
+          },
+          {
+            "chunk_id": "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+            "source": "data/corpus/security_policy.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.19371,
+            "excerpt": "Identity and Access Policy All workforce members must use multi-factor authentication for company systems. Passwords must contain at least 12 characters and may not be shared. Shared accounts are prohibited; approved service accounts must have an owner recorded in the access register. Session tokens expire after eight hours of inactivity. Privileged access i"
+          },
+          {
+            "chunk_id": "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+            "source": "data/corpus/data_retention.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.12086,
+            "excerpt": "Data Retention Standard Application logs are retained for 30 days in the central logging platform. Encrypted production database backups are retained for 35 days. Backup restore tests are performed every quarter by the platform team. On a verified deletion request, user profile data is removed from active systems within 30 days unless a legal hold applies. S"
+          },
+          {
+            "chunk_id": "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0",
+            "source": "data/corpus/deployment.html",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.10417,
+            "excerpt": "Platform Deployment Guide Platform Deployment Guide The production API health endpoint is /health . The API autoscaler adds capacity when average CPU utilization exceeds 65 percent for five minutes. All new releases use blue-green deployment. During a blue-green release, traffic moves to the new environment only after smoke tests pass. Roll back to the previ"
+          }
+        ],
+        "metrics": {
+          "retrieval_ms": 16.44,
+          "generation_ms": 6518.04,
+          "total_ms": 6534.58,
+          "retrieved_chunk_count": 5,
+          "prompt_tokens": 829,
+          "completion_tokens": 315,
+          "total_tokens": 1144,
+          "generator_model": "gpt-5-mini"
+        }
+      },
+      "retrieved_ids": [
+        "19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901",
+        "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+        "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+        "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+        "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0"
+      ],
+      "relevant_chunk_ids": [
+        "19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901"
+      ],
+      "metrics": {
+        "id": "q05",
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "context_precision": 0.2,
+        "em": 0.0,
+        "f1": 0.4
+      },
+      "judge": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "rationale": "The provided evidence (Incident Response Runbook chunk 19956f9f...) explicitly states that the on-call engineer must acknowledge a P1 alert within 15 minutes and assign an Incident Commander. The answer precisely matches this statement, so it is fully supported and directly answers the question."
+      }
+    },
+    {
+      "id": "q06",
+      "question": "Who owns the decision log during an incident?",
+      "relevant_source": "incident_response.md",
+      "gold_answers": [
+        "Incident Commander"
+      ],
+      "source_type": "md",
+      "response": {
+        "answer": "The Incident Commander owns the decision log in the incident channel during an incident [CHUNK 19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901].",
+        "no_relevant_context": false,
+        "citations": [
+          {
+            "chunk_id": "19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901",
+            "source": "data/corpus/incident_response.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.39925,
+            "excerpt": "Incident Response Runbook A severity P1 incident is one that causes a complete outage of a customer-facing production service or a confirmed material security breach. The on-call engineer must acknowledge a P1 alert within 15 minutes and assign an Incident Commander. The Incident Commander coordinates responders and owns the decision log in the incident chan"
+          },
+          {
+            "chunk_id": "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+            "source": "data/corpus/data_retention.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.24605,
+            "excerpt": "Data Retention Standard Application logs are retained for 30 days in the central logging platform. Encrypted production database backups are retained for 35 days. Backup restore tests are performed every quarter by the platform team. On a verified deletion request, user profile data is removed from active systems within 30 days unless a legal hold applies. S"
+          },
+          {
+            "chunk_id": "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+            "source": "data/corpus/vendor_management.pdf",
+            "page": 1,
+            "chunk_index": 0,
+            "score": 0.23149,
+            "excerpt": "Vendor Management Standard Vendors that process confidential data require a security review before onboarding. Critical vendors must provide an annual SOC 2 Type II report or equivalent evidence. The procurement owner reviews vendor risk at least once every 12 months. Contracts must include a 30-day breach-notification obligation and a data-return clause."
+          },
+          {
+            "chunk_id": "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+            "source": "data/corpus/security_policy.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.10959,
+            "excerpt": "Identity and Access Policy All workforce members must use multi-factor authentication for company systems. Passwords must contain at least 12 characters and may not be shared. Shared accounts are prohibited; approved service accounts must have an owner recorded in the access register. Session tokens expire after eight hours of inactivity. Privileged access i"
+          },
+          {
+            "chunk_id": "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a",
+            "source": "data/corpus/benefits.html",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.02413,
+            "excerpt": "People Benefits People Benefits Handbook Each employee receives an annual wellbeing allowance of $750. Eligible expenses include fitness, mindfulness programs, and ergonomic equipment. Claims must be submitted by December 15. New parents receive 16 weeks of paid parental leave. Remote employees can claim a one-time $500 home-office equipment stipend after co"
+          }
+        ],
+        "metrics": {
+          "retrieval_ms": 20.55,
+          "generation_ms": 5428.97,
+          "total_ms": 5449.65,
+          "retrieved_chunk_count": 5,
+          "prompt_tokens": 823,
+          "completion_tokens": 190,
+          "total_tokens": 1013,
+          "generator_model": "gpt-5-mini"
+        }
+      },
+      "retrieved_ids": [
+        "19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901",
+        "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+        "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+        "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+        "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a"
+      ],
+      "relevant_chunk_ids": [
+        "19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901"
+      ],
+      "metrics": {
+        "id": "q06",
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "context_precision": 0.2,
+        "em": 0.0,
+        "f1": 0.33333333333333337
+      },
+      "judge": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "rationale": "The provided evidence (CHUNK 19956f9f...) explicitly states that the Incident Commander coordinates responders and \"owns the decision log in the incident chan[nel],\" which directly supports the answer that the Incident Commander owns the decision log in the incident channel during an incident."
+      }
+    },
+    {
+      "id": "q07",
+      "question": "When is the initial internal status update due during an incident?",
+      "relevant_source": "incident_response.md",
+      "gold_answers": [
+        "30 minutes"
+      ],
+      "source_type": "md",
+      "response": {
+        "answer": "The communications lead must post an initial internal status update within 30 minutes during a P1 incident [CHUNK 19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901].",
+        "no_relevant_context": false,
+        "citations": [
+          {
+            "chunk_id": "19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901",
+            "source": "data/corpus/incident_response.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.55746,
+            "excerpt": "Incident Response Runbook A severity P1 incident is one that causes a complete outage of a customer-facing production service or a confirmed material security breach. The on-call engineer must acknowledge a P1 alert within 15 minutes and assign an Incident Commander. The Incident Commander coordinates responders and owns the decision log in the incident chan"
+          },
+          {
+            "chunk_id": "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+            "source": "data/corpus/vendor_management.pdf",
+            "page": 1,
+            "chunk_index": 0,
+            "score": 0.19769,
+            "excerpt": "Vendor Management Standard Vendors that process confidential data require a security review before onboarding. Critical vendors must provide an annual SOC 2 Type II report or equivalent evidence. The procurement owner reviews vendor risk at least once every 12 months. Contracts must include a 30-day breach-notification obligation and a data-return clause."
+          },
+          {
+            "chunk_id": "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0",
+            "source": "data/corpus/deployment.html",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.1976,
+            "excerpt": "Platform Deployment Guide Platform Deployment Guide The production API health endpoint is /health . The API autoscaler adds capacity when average CPU utilization exceeds 65 percent for five minutes. All new releases use blue-green deployment. During a blue-green release, traffic moves to the new environment only after smoke tests pass. Roll back to the previ"
+          },
+          {
+            "chunk_id": "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+            "source": "data/corpus/data_retention.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.12631,
+            "excerpt": "Data Retention Standard Application logs are retained for 30 days in the central logging platform. Encrypted production database backups are retained for 35 days. Backup restore tests are performed every quarter by the platform team. On a verified deletion request, user profile data is removed from active systems within 30 days unless a legal hold applies. S"
+          },
+          {
+            "chunk_id": "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+            "source": "data/corpus/security_policy.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.08224,
+            "excerpt": "Identity and Access Policy All workforce members must use multi-factor authentication for company systems. Passwords must contain at least 12 characters and may not be shared. Shared accounts are prohibited; approved service accounts must have an owner recorded in the access register. Session tokens expire after eight hours of inactivity. Privileged access i"
+          }
+        ],
+        "metrics": {
+          "retrieval_ms": 51.5,
+          "generation_ms": 5186.36,
+          "total_ms": 5237.99,
+          "retrieved_chunk_count": 5,
+          "prompt_tokens": 831,
+          "completion_tokens": 323,
+          "total_tokens": 1154,
+          "generator_model": "gpt-5-mini"
+        }
+      },
+      "retrieved_ids": [
+        "19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901",
+        "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+        "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0",
+        "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+        "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c"
+      ],
+      "relevant_chunk_ids": [
+        "19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901"
+      ],
+      "metrics": {
+        "id": "q07",
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "context_precision": 0.2,
+        "em": 0.0,
+        "f1": 0.25
+      },
+      "judge": {
+        "faithfulness": 1,
+        "relevance": 5,
+        "rationale": "The answer directly addresses the question (so relevance is high) but the provided evidence chunk does not support the claim. The retrieved Incident Response Runbook excerpt mentions a P1 acknowledgement within 15 minutes and assigning an Incident Commander, but it does not state that the communications lead must post an initial internal status update within 30 minutes (no 30-minute internal-update requirement or communications-lead role is present in the excerpt). Therefore the answer is unsupported by the supplied evidence."
+      }
+    },
+    {
+      "id": "q08",
+      "question": "When is the blameless postmortem due?",
+      "relevant_source": "incident_response.md",
+      "gold_answers": [
+        "five business days"
+      ],
+      "source_type": "md",
+      "response": {
+        "answer": "I don\u2019t have relevant context in the indexed corpus to answer that question. Please ingest a source that covers it or broaden the metadata filter.",
+        "no_relevant_context": true,
+        "citations": [
+          {
+            "chunk_id": "19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901",
+            "source": "data/corpus/incident_response.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.32291,
+            "excerpt": "Incident Response Runbook A severity P1 incident is one that causes a complete outage of a customer-facing production service or a confirmed material security breach. The on-call engineer must acknowledge a P1 alert within 15 minutes and assign an Incident Commander. The Incident Commander coordinates responders and owns the decision log in the incident chan"
+          },
+          {
+            "chunk_id": "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+            "source": "data/corpus/data_retention.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.1318,
+            "excerpt": "Data Retention Standard Application logs are retained for 30 days in the central logging platform. Encrypted production database backups are retained for 35 days. Backup restore tests are performed every quarter by the platform team. On a verified deletion request, user profile data is removed from active systems within 30 days unless a legal hold applies. S"
+          },
+          {
+            "chunk_id": "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+            "source": "data/corpus/vendor_management.pdf",
+            "page": 1,
+            "chunk_index": 0,
+            "score": 0.12714,
+            "excerpt": "Vendor Management Standard Vendors that process confidential data require a security review before onboarding. Critical vendors must provide an annual SOC 2 Type II report or equivalent evidence. The procurement owner reviews vendor risk at least once every 12 months. Contracts must include a 30-day breach-notification obligation and a data-return clause."
+          },
+          {
+            "chunk_id": "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0",
+            "source": "data/corpus/deployment.html",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.03827,
+            "excerpt": "Platform Deployment Guide Platform Deployment Guide The production API health endpoint is /health . The API autoscaler adds capacity when average CPU utilization exceeds 65 percent for five minutes. All new releases use blue-green deployment. During a blue-green release, traffic moves to the new environment only after smoke tests pass. Roll back to the previ"
+          },
+          {
+            "chunk_id": "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+            "source": "data/corpus/security_policy.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": -0.01765,
+            "excerpt": "Identity and Access Policy All workforce members must use multi-factor authentication for company systems. Passwords must contain at least 12 characters and may not be shared. Shared accounts are prohibited; approved service accounts must have an owner recorded in the access register. Session tokens expire after eight hours of inactivity. Privileged access i"
+          }
+        ],
+        "metrics": {
+          "retrieval_ms": 84.07,
+          "generation_ms": 0.01,
+          "total_ms": 84.22,
+          "retrieved_chunk_count": 5,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "generator_model": null
+        }
+      },
+      "retrieved_ids": [
+        "19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901",
+        "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+        "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+        "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0",
+        "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c"
+      ],
+      "relevant_chunk_ids": [
+        "19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901"
+      ],
+      "metrics": {
+        "id": "q08",
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "context_precision": 0.2,
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "judge": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "rationale": "The retrieved evidence chunks (Incident Response Runbook, Data Retention Standard, Vendor Management Standard, Platform Deployment Guide, Identity and Access Policy) do not mention a 'blameless postmortem' or any due date for one. The incident runbook excerpt discusses P1 acknowledgement and Incident Commander duties but contains no postmortem timing. Therefore the responder\u2019s explicit abstention that there is no relevant context in the indexed corpus is accurate and appropriate."
+      }
+    },
+    {
+      "id": "q09",
+      "question": "What is the annual wellbeing allowance?",
+      "relevant_source": "benefits.html",
+      "gold_answers": [
+        "$750"
+      ],
+      "source_type": "html",
+      "response": {
+        "answer": "Each employee receives an annual wellbeing allowance of $750 [CHUNK a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a]. Eligible expenses include fitness, mindfulness programs, and ergonomic equipment, and claims must be submitted by December 15 [CHUNK a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a].",
+        "no_relevant_context": false,
+        "citations": [
+          {
+            "chunk_id": "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a",
+            "source": "data/corpus/benefits.html",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.53012,
+            "excerpt": "People Benefits People Benefits Handbook Each employee receives an annual wellbeing allowance of $750. Eligible expenses include fitness, mindfulness programs, and ergonomic equipment. Claims must be submitted by December 15. New parents receive 16 weeks of paid parental leave. Remote employees can claim a one-time $500 home-office equipment stipend after co"
+          },
+          {
+            "chunk_id": "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f",
+            "source": "data/corpus/pricing.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.20538,
+            "excerpt": "Collaboration Product Price Guide The Team plan costs $24 per seat per month when billed annually. It includes shared workspaces, standard support, and up to 25 projects. The Business plan costs $44 per seat per month when billed annually. Business adds single sign-on, audit exports, and unlimited projects. Customers paying annually receive a 20 percent disc"
+          },
+          {
+            "chunk_id": "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+            "source": "data/corpus/security_policy.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.15327,
+            "excerpt": "Identity and Access Policy All workforce members must use multi-factor authentication for company systems. Passwords must contain at least 12 characters and may not be shared. Shared accounts are prohibited; approved service accounts must have an owner recorded in the access register. Session tokens expire after eight hours of inactivity. Privileged access i"
+          },
+          {
+            "chunk_id": "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0",
+            "source": "data/corpus/deployment.html",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.1106,
+            "excerpt": "Platform Deployment Guide Platform Deployment Guide The production API health endpoint is /health . The API autoscaler adds capacity when average CPU utilization exceeds 65 percent for five minutes. All new releases use blue-green deployment. During a blue-green release, traffic moves to the new environment only after smoke tests pass. Roll back to the previ"
+          },
+          {
+            "chunk_id": "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+            "source": "data/corpus/data_retention.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.03696,
+            "excerpt": "Data Retention Standard Application logs are retained for 30 days in the central logging platform. Encrypted production database backups are retained for 35 days. Backup restore tests are performed every quarter by the platform team. On a verified deletion request, user profile data is removed from active systems within 30 days unless a legal hold applies. S"
+          }
+        ],
+        "metrics": {
+          "retrieval_ms": 18.99,
+          "generation_ms": 6755.95,
+          "total_ms": 6775.08,
+          "retrieved_chunk_count": 5,
+          "prompt_tokens": 833,
+          "completion_tokens": 442,
+          "total_tokens": 1275,
+          "generator_model": "gpt-5-mini"
+        }
+      },
+      "retrieved_ids": [
+        "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a",
+        "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f",
+        "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+        "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0",
+        "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923"
+      ],
+      "relevant_chunk_ids": [
+        "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a"
+      ],
+      "metrics": {
+        "id": "q09",
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "context_precision": 0.2,
+        "em": 0.0,
+        "f1": 0.07692307692307693
+      },
+      "judge": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "rationale": "The provided evidence chunk (a1e5a9...) explicitly states: each employee receives an annual wellbeing allowance of $750; eligible expenses include fitness, mindfulness programs, and ergonomic equipment; and claims must be submitted by December 15. The answer matches these statements exactly, so all material claims are supported and directly answer the question."
+      }
+    },
+    {
+      "id": "q10",
+      "question": "How long is paid parental leave?",
+      "relevant_source": "benefits.html",
+      "gold_answers": [
+        "16 weeks"
+      ],
+      "source_type": "html",
+      "response": {
+        "answer": "New parents receive 16 weeks of paid parental leave [CHUNK a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a].",
+        "no_relevant_context": false,
+        "citations": [
+          {
+            "chunk_id": "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a",
+            "source": "data/corpus/benefits.html",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.44534,
+            "excerpt": "People Benefits People Benefits Handbook Each employee receives an annual wellbeing allowance of $750. Eligible expenses include fitness, mindfulness programs, and ergonomic equipment. Claims must be submitted by December 15. New parents receive 16 weeks of paid parental leave. Remote employees can claim a one-time $500 home-office equipment stipend after co"
+          },
+          {
+            "chunk_id": "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+            "source": "data/corpus/security_policy.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.25848,
+            "excerpt": "Identity and Access Policy All workforce members must use multi-factor authentication for company systems. Passwords must contain at least 12 characters and may not be shared. Shared accounts are prohibited; approved service accounts must have an owner recorded in the access register. Session tokens expire after eight hours of inactivity. Privileged access i"
+          },
+          {
+            "chunk_id": "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+            "source": "data/corpus/data_retention.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.22436,
+            "excerpt": "Data Retention Standard Application logs are retained for 30 days in the central logging platform. Encrypted production database backups are retained for 35 days. Backup restore tests are performed every quarter by the platform team. On a verified deletion request, user profile data is removed from active systems within 30 days unless a legal hold applies. S"
+          },
+          {
+            "chunk_id": "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f",
+            "source": "data/corpus/pricing.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.12903,
+            "excerpt": "Collaboration Product Price Guide The Team plan costs $24 per seat per month when billed annually. It includes shared workspaces, standard support, and up to 25 projects. The Business plan costs $44 per seat per month when billed annually. Business adds single sign-on, audit exports, and unlimited projects. Customers paying annually receive a 20 percent disc"
+          },
+          {
+            "chunk_id": "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+            "source": "data/corpus/vendor_management.pdf",
+            "page": 1,
+            "chunk_index": 0,
+            "score": 0.04951,
+            "excerpt": "Vendor Management Standard Vendors that process confidential data require a security review before onboarding. Critical vendors must provide an annual SOC 2 Type II report or equivalent evidence. The procurement owner reviews vendor risk at least once every 12 months. Contracts must include a 30-day breach-notification obligation and a data-return clause."
+          }
+        ],
+        "metrics": {
+          "retrieval_ms": 20.1,
+          "generation_ms": 5959.27,
+          "total_ms": 5979.5,
+          "retrieved_chunk_count": 5,
+          "prompt_tokens": 808,
+          "completion_tokens": 316,
+          "total_tokens": 1124,
+          "generator_model": "gpt-5-mini"
+        }
+      },
+      "retrieved_ids": [
+        "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a",
+        "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+        "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+        "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f",
+        "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870"
+      ],
+      "relevant_chunk_ids": [
+        "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a"
+      ],
+      "metrics": {
+        "id": "q10",
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "context_precision": 0.2,
+        "em": 0.0,
+        "f1": 0.3636363636363636
+      },
+      "judge": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "rationale": "The provided evidence (CHUNK a1e5a9e6...) explicitly states: \"New parents receive 16 weeks of paid parental leave.\" The answer exactly matches that statement. Other chunks are unrelated to parental leave."
+      }
+    },
+    {
+      "id": "q11",
+      "question": "How large is the remote home-office equipment stipend?",
+      "relevant_source": "benefits.html",
+      "gold_answers": [
+        "$500"
+      ],
+      "source_type": "html",
+      "response": {
+        "answer": "The remote home-office equipment stipend is a one-time $500 [CHUNK a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a].",
+        "no_relevant_context": false,
+        "citations": [
+          {
+            "chunk_id": "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a",
+            "source": "data/corpus/benefits.html",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.40639,
+            "excerpt": "People Benefits People Benefits Handbook Each employee receives an annual wellbeing allowance of $750. Eligible expenses include fitness, mindfulness programs, and ergonomic equipment. Claims must be submitted by December 15. New parents receive 16 weeks of paid parental leave. Remote employees can claim a one-time $500 home-office equipment stipend after co"
+          },
+          {
+            "chunk_id": "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f",
+            "source": "data/corpus/pricing.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.35485,
+            "excerpt": "Collaboration Product Price Guide The Team plan costs $24 per seat per month when billed annually. It includes shared workspaces, standard support, and up to 25 projects. The Business plan costs $44 per seat per month when billed annually. Business adds single sign-on, audit exports, and unlimited projects. Customers paying annually receive a 20 percent disc"
+          },
+          {
+            "chunk_id": "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+            "source": "data/corpus/security_policy.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.1862,
+            "excerpt": "Identity and Access Policy All workforce members must use multi-factor authentication for company systems. Passwords must contain at least 12 characters and may not be shared. Shared accounts are prohibited; approved service accounts must have an owner recorded in the access register. Session tokens expire after eight hours of inactivity. Privileged access i"
+          },
+          {
+            "chunk_id": "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+            "source": "data/corpus/vendor_management.pdf",
+            "page": 1,
+            "chunk_index": 0,
+            "score": 0.12733,
+            "excerpt": "Vendor Management Standard Vendors that process confidential data require a security review before onboarding. Critical vendors must provide an annual SOC 2 Type II report or equivalent evidence. The procurement owner reviews vendor risk at least once every 12 months. Contracts must include a 30-day breach-notification obligation and a data-return clause."
+          },
+          {
+            "chunk_id": "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0",
+            "source": "data/corpus/deployment.html",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.1076,
+            "excerpt": "Platform Deployment Guide Platform Deployment Guide The production API health endpoint is /health . The API autoscaler adds capacity when average CPU utilization exceeds 65 percent for five minutes. All new releases use blue-green deployment. During a blue-green release, traffic moves to the new environment only after smoke tests pass. Roll back to the previ"
+          }
+        ],
+        "metrics": {
+          "retrieval_ms": 39.79,
+          "generation_ms": 4871.75,
+          "total_ms": 4911.67,
+          "retrieved_chunk_count": 5,
+          "prompt_tokens": 808,
+          "completion_tokens": 318,
+          "total_tokens": 1126,
+          "generator_model": "gpt-5-mini"
+        }
+      },
+      "retrieved_ids": [
+        "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a",
+        "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f",
+        "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+        "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+        "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0"
+      ],
+      "relevant_chunk_ids": [
+        "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a"
+      ],
+      "metrics": {
+        "id": "q11",
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "context_precision": 0.2,
+        "em": 0.0,
+        "f1": 0.25
+      },
+      "judge": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "rationale": "The provided evidence chunk (a1e5a9...) explicitly states \u201cRemote employees can claim a one-time $500 home-office equipment stipend,\u201d so the answer\u2019s claim that the stipend is a one-time $500 is fully supported by the retrieved evidence."
+      }
+    },
+    {
+      "id": "q12",
+      "question": "Does the remote stipend cover recurring internet charges?",
+      "relevant_source": "benefits.html",
+      "gold_answers": [
+        "no"
+      ],
+      "source_type": "html",
+      "response": {
+        "answer": "I don\u2019t have relevant context in the indexed corpus to answer that question. Please ingest a source that covers it or broaden the metadata filter.",
+        "no_relevant_context": true,
+        "citations": [
+          {
+            "chunk_id": "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a",
+            "source": "data/corpus/benefits.html",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.30669,
+            "excerpt": "People Benefits People Benefits Handbook Each employee receives an annual wellbeing allowance of $750. Eligible expenses include fitness, mindfulness programs, and ergonomic equipment. Claims must be submitted by December 15. New parents receive 16 weeks of paid parental leave. Remote employees can claim a one-time $500 home-office equipment stipend after co"
+          },
+          {
+            "chunk_id": "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f",
+            "source": "data/corpus/pricing.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.26507,
+            "excerpt": "Collaboration Product Price Guide The Team plan costs $24 per seat per month when billed annually. It includes shared workspaces, standard support, and up to 25 projects. The Business plan costs $44 per seat per month when billed annually. Business adds single sign-on, audit exports, and unlimited projects. Customers paying annually receive a 20 percent disc"
+          },
+          {
+            "chunk_id": "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+            "source": "data/corpus/security_policy.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.16533,
+            "excerpt": "Identity and Access Policy All workforce members must use multi-factor authentication for company systems. Passwords must contain at least 12 characters and may not be shared. Shared accounts are prohibited; approved service accounts must have an owner recorded in the access register. Session tokens expire after eight hours of inactivity. Privileged access i"
+          },
+          {
+            "chunk_id": "19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901",
+            "source": "data/corpus/incident_response.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.13652,
+            "excerpt": "Incident Response Runbook A severity P1 incident is one that causes a complete outage of a customer-facing production service or a confirmed material security breach. The on-call engineer must acknowledge a P1 alert within 15 minutes and assign an Incident Commander. The Incident Commander coordinates responders and owns the decision log in the incident chan"
+          },
+          {
+            "chunk_id": "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+            "source": "data/corpus/data_retention.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.10601,
+            "excerpt": "Data Retention Standard Application logs are retained for 30 days in the central logging platform. Encrypted production database backups are retained for 35 days. Backup restore tests are performed every quarter by the platform team. On a verified deletion request, user profile data is removed from active systems within 30 days unless a legal hold applies. S"
+          }
+        ],
+        "metrics": {
+          "retrieval_ms": 43.81,
+          "generation_ms": 0.0,
+          "total_ms": 43.94,
+          "retrieved_chunk_count": 5,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "generator_model": null
+        }
+      },
+      "retrieved_ids": [
+        "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a",
+        "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f",
+        "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+        "19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901",
+        "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923"
+      ],
+      "relevant_chunk_ids": [
+        "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a"
+      ],
+      "metrics": {
+        "id": "q12",
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "context_precision": 0.2,
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "judge": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "rationale": "The provided evidence does not state whether recurring internet charges are covered. The People Benefits Handbook mentions a one-time $500 home-office equipment stipend but contains no information about ongoing internet reimbursements; the other chunks are unrelated. Therefore the respondent\u2019s explicit abstention (requesting a source) is accurate and appropriate."
+      }
+    },
+    {
+      "id": "q13",
+      "question": "What is the Team plan annual-billing price per seat per month?",
+      "relevant_source": "pricing.md",
+      "gold_answers": [
+        "$24"
+      ],
+      "source_type": "md",
+      "response": {
+        "answer": "The Team plan costs $24 per seat per month when billed annually [CHUNK bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f].",
+        "no_relevant_context": false,
+        "citations": [
+          {
+            "chunk_id": "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f",
+            "source": "data/corpus/pricing.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.68951,
+            "excerpt": "Collaboration Product Price Guide The Team plan costs $24 per seat per month when billed annually. It includes shared workspaces, standard support, and up to 25 projects. The Business plan costs $44 per seat per month when billed annually. Business adds single sign-on, audit exports, and unlimited projects. Customers paying annually receive a 20 percent disc"
+          },
+          {
+            "chunk_id": "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a",
+            "source": "data/corpus/benefits.html",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.29569,
+            "excerpt": "People Benefits People Benefits Handbook Each employee receives an annual wellbeing allowance of $750. Eligible expenses include fitness, mindfulness programs, and ergonomic equipment. Claims must be submitted by December 15. New parents receive 16 weeks of paid parental leave. Remote employees can claim a one-time $500 home-office equipment stipend after co"
+          },
+          {
+            "chunk_id": "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+            "source": "data/corpus/security_policy.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.15663,
+            "excerpt": "Identity and Access Policy All workforce members must use multi-factor authentication for company systems. Passwords must contain at least 12 characters and may not be shared. Shared accounts are prohibited; approved service accounts must have an owner recorded in the access register. Session tokens expire after eight hours of inactivity. Privileged access i"
+          },
+          {
+            "chunk_id": "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0",
+            "source": "data/corpus/deployment.html",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.14322,
+            "excerpt": "Platform Deployment Guide Platform Deployment Guide The production API health endpoint is /health . The API autoscaler adds capacity when average CPU utilization exceeds 65 percent for five minutes. All new releases use blue-green deployment. During a blue-green release, traffic moves to the new environment only after smoke tests pass. Roll back to the previ"
+          },
+          {
+            "chunk_id": "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+            "source": "data/corpus/vendor_management.pdf",
+            "page": 1,
+            "chunk_index": 0,
+            "score": 0.12031,
+            "excerpt": "Vendor Management Standard Vendors that process confidential data require a security review before onboarding. Critical vendors must provide an annual SOC 2 Type II report or equivalent evidence. The procurement owner reviews vendor risk at least once every 12 months. Contracts must include a 30-day breach-notification obligation and a data-return clause."
+          }
+        ],
+        "metrics": {
+          "retrieval_ms": 37.65,
+          "generation_ms": 4619.55,
+          "total_ms": 4657.32,
+          "retrieved_chunk_count": 5,
+          "prompt_tokens": 812,
+          "completion_tokens": 253,
+          "total_tokens": 1065,
+          "generator_model": "gpt-5-mini"
+        }
+      },
+      "retrieved_ids": [
+        "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f",
+        "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a",
+        "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+        "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0",
+        "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870"
+      ],
+      "relevant_chunk_ids": [
+        "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f"
+      ],
+      "metrics": {
+        "id": "q13",
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "context_precision": 0.2,
+        "em": 0.0,
+        "f1": 0.16666666666666669
+      },
+      "judge": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "rationale": "The provided evidence chunk (bbcc4604...) explicitly states: 'The Team plan costs $24 per seat per month when billed annually.' The answer matches this sentence exactly and there are no conflicting statements in the retrieved evidence."
+      }
+    },
+    {
+      "id": "q14",
+      "question": "What is the Business plan annual-billing price per seat per month?",
+      "relevant_source": "pricing.md",
+      "gold_answers": [
+        "$44"
+      ],
+      "source_type": "md",
+      "response": {
+        "answer": "The Business plan costs $44 per seat per month when billed annually [CHUNK bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f].",
+        "no_relevant_context": false,
+        "citations": [
+          {
+            "chunk_id": "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f",
+            "source": "data/corpus/pricing.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.61564,
+            "excerpt": "Collaboration Product Price Guide The Team plan costs $24 per seat per month when billed annually. It includes shared workspaces, standard support, and up to 25 projects. The Business plan costs $44 per seat per month when billed annually. Business adds single sign-on, audit exports, and unlimited projects. Customers paying annually receive a 20 percent disc"
+          },
+          {
+            "chunk_id": "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a",
+            "source": "data/corpus/benefits.html",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.25759,
+            "excerpt": "People Benefits People Benefits Handbook Each employee receives an annual wellbeing allowance of $750. Eligible expenses include fitness, mindfulness programs, and ergonomic equipment. Claims must be submitted by December 15. New parents receive 16 weeks of paid parental leave. Remote employees can claim a one-time $500 home-office equipment stipend after co"
+          },
+          {
+            "chunk_id": "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+            "source": "data/corpus/security_policy.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.14908,
+            "excerpt": "Identity and Access Policy All workforce members must use multi-factor authentication for company systems. Passwords must contain at least 12 characters and may not be shared. Shared accounts are prohibited; approved service accounts must have an owner recorded in the access register. Session tokens expire after eight hours of inactivity. Privileged access i"
+          },
+          {
+            "chunk_id": "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+            "source": "data/corpus/vendor_management.pdf",
+            "page": 1,
+            "chunk_index": 0,
+            "score": 0.10858,
+            "excerpt": "Vendor Management Standard Vendors that process confidential data require a security review before onboarding. Critical vendors must provide an annual SOC 2 Type II report or equivalent evidence. The procurement owner reviews vendor risk at least once every 12 months. Contracts must include a 30-day breach-notification obligation and a data-return clause."
+          },
+          {
+            "chunk_id": "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0",
+            "source": "data/corpus/deployment.html",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.09853,
+            "excerpt": "Platform Deployment Guide Platform Deployment Guide The production API health endpoint is /health . The API autoscaler adds capacity when average CPU utilization exceeds 65 percent for five minutes. All new releases use blue-green deployment. During a blue-green release, traffic moves to the new environment only after smoke tests pass. Roll back to the previ"
+          }
+        ],
+        "metrics": {
+          "retrieval_ms": 21.17,
+          "generation_ms": 6073.82,
+          "total_ms": 6095.12,
+          "retrieved_chunk_count": 5,
+          "prompt_tokens": 812,
+          "completion_tokens": 317,
+          "total_tokens": 1129,
+          "generator_model": "gpt-5-mini"
+        }
+      },
+      "retrieved_ids": [
+        "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f",
+        "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a",
+        "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+        "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+        "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0"
+      ],
+      "relevant_chunk_ids": [
+        "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f"
+      ],
+      "metrics": {
+        "id": "q14",
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "context_precision": 0.2,
+        "em": 0.0,
+        "f1": 0.16666666666666669
+      },
+      "judge": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "rationale": "CHUNK bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f explicitly states: \"The Business plan costs $44 per seat per month when billed annually.\" The answer matches this evidence exactly. The other retrieved chunks are unrelated to pricing."
+      }
+    },
+    {
+      "id": "q15",
+      "question": "What annual-payment discount is stated?",
+      "relevant_source": "pricing.md",
+      "gold_answers": [
+        "20 percent"
+      ],
+      "source_type": "md",
+      "response": {
+        "answer": "Customers paying annually receive a 20 percent discount relative to the monthly-billed rate [CHUNK bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f].",
+        "no_relevant_context": false,
+        "citations": [
+          {
+            "chunk_id": "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f",
+            "source": "data/corpus/pricing.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.35989,
+            "excerpt": "Collaboration Product Price Guide The Team plan costs $24 per seat per month when billed annually. It includes shared workspaces, standard support, and up to 25 projects. The Business plan costs $44 per seat per month when billed annually. Business adds single sign-on, audit exports, and unlimited projects. Customers paying annually receive a 20 percent disc"
+          },
+          {
+            "chunk_id": "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a",
+            "source": "data/corpus/benefits.html",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.24009,
+            "excerpt": "People Benefits People Benefits Handbook Each employee receives an annual wellbeing allowance of $750. Eligible expenses include fitness, mindfulness programs, and ergonomic equipment. Claims must be submitted by December 15. New parents receive 16 weeks of paid parental leave. Remote employees can claim a one-time $500 home-office equipment stipend after co"
+          },
+          {
+            "chunk_id": "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+            "source": "data/corpus/security_policy.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.14113,
+            "excerpt": "Identity and Access Policy All workforce members must use multi-factor authentication for company systems. Passwords must contain at least 12 characters and may not be shared. Shared accounts are prohibited; approved service accounts must have an owner recorded in the access register. Session tokens expire after eight hours of inactivity. Privileged access i"
+          },
+          {
+            "chunk_id": "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+            "source": "data/corpus/vendor_management.pdf",
+            "page": 1,
+            "chunk_index": 0,
+            "score": 0.13942,
+            "excerpt": "Vendor Management Standard Vendors that process confidential data require a security review before onboarding. Critical vendors must provide an annual SOC 2 Type II report or equivalent evidence. The procurement owner reviews vendor risk at least once every 12 months. Contracts must include a 30-day breach-notification obligation and a data-return clause."
+          },
+          {
+            "chunk_id": "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+            "source": "data/corpus/data_retention.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.05338,
+            "excerpt": "Data Retention Standard Application logs are retained for 30 days in the central logging platform. Encrypted production database backups are retained for 35 days. Backup restore tests are performed every quarter by the platform team. On a verified deletion request, user profile data is removed from active systems within 30 days unless a legal hold applies. S"
+          }
+        ],
+        "metrics": {
+          "retrieval_ms": 65.82,
+          "generation_ms": 4074.59,
+          "total_ms": 4140.53,
+          "retrieved_chunk_count": 5,
+          "prompt_tokens": 808,
+          "completion_tokens": 256,
+          "total_tokens": 1064,
+          "generator_model": "gpt-5-mini"
+        }
+      },
+      "retrieved_ids": [
+        "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f",
+        "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a",
+        "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+        "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+        "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923"
+      ],
+      "relevant_chunk_ids": [
+        "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f"
+      ],
+      "metrics": {
+        "id": "q15",
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "context_precision": 0.2,
+        "em": 0.0,
+        "f1": 0.3076923076923077
+      },
+      "judge": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "rationale": "The retrieved chunk (bbcc4604...) explicitly states: \"Customers paying annually receive a 20 percent disc...\" Although the line is truncated, it clearly indicates a 20 percent discount for annual payment, which exactly matches the answer. Therefore the answer is fully supported and directly answers the question."
+      }
+    },
+    {
+      "id": "q16",
+      "question": "Which plan includes single sign-on?",
+      "relevant_source": "pricing.md",
+      "gold_answers": [
+        "Business"
+      ],
+      "source_type": "md",
+      "response": {
+        "answer": "The Business plan includes single sign-on [CHUNK bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f].",
+        "no_relevant_context": false,
+        "citations": [
+          {
+            "chunk_id": "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+            "source": "data/corpus/security_policy.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.40748,
+            "excerpt": "Identity and Access Policy All workforce members must use multi-factor authentication for company systems. Passwords must contain at least 12 characters and may not be shared. Shared accounts are prohibited; approved service accounts must have an owner recorded in the access register. Session tokens expire after eight hours of inactivity. Privileged access i"
+          },
+          {
+            "chunk_id": "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f",
+            "source": "data/corpus/pricing.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.33177,
+            "excerpt": "Collaboration Product Price Guide The Team plan costs $24 per seat per month when billed annually. It includes shared workspaces, standard support, and up to 25 projects. The Business plan costs $44 per seat per month when billed annually. Business adds single sign-on, audit exports, and unlimited projects. Customers paying annually receive a 20 percent disc"
+          },
+          {
+            "chunk_id": "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a",
+            "source": "data/corpus/benefits.html",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.19879,
+            "excerpt": "People Benefits People Benefits Handbook Each employee receives an annual wellbeing allowance of $750. Eligible expenses include fitness, mindfulness programs, and ergonomic equipment. Claims must be submitted by December 15. New parents receive 16 weeks of paid parental leave. Remote employees can claim a one-time $500 home-office equipment stipend after co"
+          },
+          {
+            "chunk_id": "19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901",
+            "source": "data/corpus/incident_response.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.13214,
+            "excerpt": "Incident Response Runbook A severity P1 incident is one that causes a complete outage of a customer-facing production service or a confirmed material security breach. The on-call engineer must acknowledge a P1 alert within 15 minutes and assign an Incident Commander. The Incident Commander coordinates responders and owns the decision log in the incident chan"
+          },
+          {
+            "chunk_id": "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+            "source": "data/corpus/vendor_management.pdf",
+            "page": 1,
+            "chunk_index": 0,
+            "score": 0.11769,
+            "excerpt": "Vendor Management Standard Vendors that process confidential data require a security review before onboarding. Critical vendors must provide an annual SOC 2 Type II report or equivalent evidence. The procurement owner reviews vendor risk at least once every 12 months. Contracts must include a 30-day breach-notification obligation and a data-return clause."
+          }
+        ],
+        "metrics": {
+          "retrieval_ms": 17.55,
+          "generation_ms": 9280.72,
+          "total_ms": 9298.44,
+          "retrieved_chunk_count": 5,
+          "prompt_tokens": 837,
+          "completion_tokens": 247,
+          "total_tokens": 1084,
+          "generator_model": "gpt-5-mini"
+        }
+      },
+      "retrieved_ids": [
+        "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+        "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f",
+        "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a",
+        "19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901",
+        "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870"
+      ],
+      "relevant_chunk_ids": [
+        "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f"
+      ],
+      "metrics": {
+        "id": "q16",
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 0.5,
+        "ndcg_at_k": 0.6309297535714575,
+        "context_precision": 0.2,
+        "em": 0.0,
+        "f1": 0.33333333333333337
+      },
+      "judge": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "rationale": "CHUNK bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f (Collaboration Product Price Guide) explicitly states the Business plan \u201cadds single sign-on,\u201d directly supporting the answer. The other chunks do not contradict or add relevant plan information."
+      }
+    },
+    {
+      "id": "q17",
+      "question": "How long are application logs retained?",
+      "relevant_source": "data_retention.md",
+      "gold_answers": [
+        "30 days"
+      ],
+      "source_type": "md",
+      "response": {
+        "answer": "Application logs are retained for 30 days in the central logging platform [CHUNK e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923].",
+        "no_relevant_context": false,
+        "citations": [
+          {
+            "chunk_id": "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+            "source": "data/corpus/data_retention.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.78387,
+            "excerpt": "Data Retention Standard Application logs are retained for 30 days in the central logging platform. Encrypted production database backups are retained for 35 days. Backup restore tests are performed every quarter by the platform team. On a verified deletion request, user profile data is removed from active systems within 30 days unless a legal hold applies. S"
+          },
+          {
+            "chunk_id": "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+            "source": "data/corpus/security_policy.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.33619,
+            "excerpt": "Identity and Access Policy All workforce members must use multi-factor authentication for company systems. Passwords must contain at least 12 characters and may not be shared. Shared accounts are prohibited; approved service accounts must have an owner recorded in the access register. Session tokens expire after eight hours of inactivity. Privileged access i"
+          },
+          {
+            "chunk_id": "19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901",
+            "source": "data/corpus/incident_response.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.24739,
+            "excerpt": "Incident Response Runbook A severity P1 incident is one that causes a complete outage of a customer-facing production service or a confirmed material security breach. The on-call engineer must acknowledge a P1 alert within 15 minutes and assign an Incident Commander. The Incident Commander coordinates responders and owns the decision log in the incident chan"
+          },
+          {
+            "chunk_id": "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+            "source": "data/corpus/vendor_management.pdf",
+            "page": 1,
+            "chunk_index": 0,
+            "score": 0.21672,
+            "excerpt": "Vendor Management Standard Vendors that process confidential data require a security review before onboarding. Critical vendors must provide an annual SOC 2 Type II report or equivalent evidence. The procurement owner reviews vendor risk at least once every 12 months. Contracts must include a 30-day breach-notification obligation and a data-return clause."
+          },
+          {
+            "chunk_id": "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0",
+            "source": "data/corpus/deployment.html",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.15937,
+            "excerpt": "Platform Deployment Guide Platform Deployment Guide The production API health endpoint is /health . The API autoscaler adds capacity when average CPU utilization exceeds 65 percent for five minutes. All new releases use blue-green deployment. During a blue-green release, traffic moves to the new environment only after smoke tests pass. Roll back to the previ"
+          }
+        ],
+        "metrics": {
+          "retrieval_ms": 24.39,
+          "generation_ms": 4756.21,
+          "total_ms": 4780.72,
+          "retrieved_chunk_count": 5,
+          "prompt_tokens": 826,
+          "completion_tokens": 189,
+          "total_tokens": 1015,
+          "generator_model": "gpt-5-mini"
+        }
+      },
+      "retrieved_ids": [
+        "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+        "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+        "19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901",
+        "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+        "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0"
+      ],
+      "relevant_chunk_ids": [
+        "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923"
+      ],
+      "metrics": {
+        "id": "q17",
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "context_precision": 0.2,
+        "em": 0.0,
+        "f1": 0.3076923076923077
+      },
+      "judge": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "rationale": "The provided evidence (CHUNK e940204860a28...) explicitly states: \"Application logs are retained for 30 days in the central logging platform.\" The answer matches this statement exactly and there is no contradictory information in the other retrieved chunks."
+      }
+    },
+    {
+      "id": "q18",
+      "question": "How long are encrypted production backups retained?",
+      "relevant_source": "data_retention.md",
+      "gold_answers": [
+        "35 days"
+      ],
+      "source_type": "md",
+      "response": {
+        "answer": "Encrypted production database backups are retained for 35 days [CHUNK e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923].",
+        "no_relevant_context": false,
+        "citations": [
+          {
+            "chunk_id": "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+            "source": "data/corpus/data_retention.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.62341,
+            "excerpt": "Data Retention Standard Application logs are retained for 30 days in the central logging platform. Encrypted production database backups are retained for 35 days. Backup restore tests are performed every quarter by the platform team. On a verified deletion request, user profile data is removed from active systems within 30 days unless a legal hold applies. S"
+          },
+          {
+            "chunk_id": "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+            "source": "data/corpus/vendor_management.pdf",
+            "page": 1,
+            "chunk_index": 0,
+            "score": 0.29697,
+            "excerpt": "Vendor Management Standard Vendors that process confidential data require a security review before onboarding. Critical vendors must provide an annual SOC 2 Type II report or equivalent evidence. The procurement owner reviews vendor risk at least once every 12 months. Contracts must include a 30-day breach-notification obligation and a data-return clause."
+          },
+          {
+            "chunk_id": "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+            "source": "data/corpus/security_policy.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.2547,
+            "excerpt": "Identity and Access Policy All workforce members must use multi-factor authentication for company systems. Passwords must contain at least 12 characters and may not be shared. Shared accounts are prohibited; approved service accounts must have an owner recorded in the access register. Session tokens expire after eight hours of inactivity. Privileged access i"
+          },
+          {
+            "chunk_id": "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0",
+            "source": "data/corpus/deployment.html",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.10609,
+            "excerpt": "Platform Deployment Guide Platform Deployment Guide The production API health endpoint is /health . The API autoscaler adds capacity when average CPU utilization exceeds 65 percent for five minutes. All new releases use blue-green deployment. During a blue-green release, traffic moves to the new environment only after smoke tests pass. Roll back to the previ"
+          },
+          {
+            "chunk_id": "19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901",
+            "source": "data/corpus/incident_response.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.09949,
+            "excerpt": "Incident Response Runbook A severity P1 incident is one that causes a complete outage of a customer-facing production service or a confirmed material security breach. The on-call engineer must acknowledge a P1 alert within 15 minutes and assign an Incident Commander. The Incident Commander coordinates responders and owns the decision log in the incident chan"
+          }
+        ],
+        "metrics": {
+          "retrieval_ms": 34.79,
+          "generation_ms": 5495.65,
+          "total_ms": 5530.55,
+          "retrieved_chunk_count": 5,
+          "prompt_tokens": 827,
+          "completion_tokens": 314,
+          "total_tokens": 1141,
+          "generator_model": "gpt-5-mini"
+        }
+      },
+      "retrieved_ids": [
+        "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+        "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+        "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+        "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0",
+        "19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901"
+      ],
+      "relevant_chunk_ids": [
+        "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923"
+      ],
+      "metrics": {
+        "id": "q18",
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "context_precision": 0.2,
+        "em": 0.0,
+        "f1": 0.3636363636363636
+      },
+      "judge": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "rationale": "The provided evidence (CHUNK e940204860a28...) explicitly states: \"Encrypted production database backups are retained for 35 days.\" The answer matches this statement exactly, so it is fully supported and directly answers the question."
+      }
+    },
+    {
+      "id": "q19",
+      "question": "Within what time are user profiles removed after a verified deletion request?",
+      "relevant_source": "data_retention.md",
+      "gold_answers": [
+        "30 days"
+      ],
+      "source_type": "md",
+      "response": {
+        "answer": "User profile data is removed from active systems within 30 days after a verified deletion request, unless a legal hold applies [CHUNK e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923].",
+        "no_relevant_context": false,
+        "citations": [
+          {
+            "chunk_id": "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+            "source": "data/corpus/data_retention.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.54763,
+            "excerpt": "Data Retention Standard Application logs are retained for 30 days in the central logging platform. Encrypted production database backups are retained for 35 days. Backup restore tests are performed every quarter by the platform team. On a verified deletion request, user profile data is removed from active systems within 30 days unless a legal hold applies. S"
+          },
+          {
+            "chunk_id": "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+            "source": "data/corpus/security_policy.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.36018,
+            "excerpt": "Identity and Access Policy All workforce members must use multi-factor authentication for company systems. Passwords must contain at least 12 characters and may not be shared. Shared accounts are prohibited; approved service accounts must have an owner recorded in the access register. Session tokens expire after eight hours of inactivity. Privileged access i"
+          },
+          {
+            "chunk_id": "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+            "source": "data/corpus/vendor_management.pdf",
+            "page": 1,
+            "chunk_index": 0,
+            "score": 0.16317,
+            "excerpt": "Vendor Management Standard Vendors that process confidential data require a security review before onboarding. Critical vendors must provide an annual SOC 2 Type II report or equivalent evidence. The procurement owner reviews vendor risk at least once every 12 months. Contracts must include a 30-day breach-notification obligation and a data-return clause."
+          },
+          {
+            "chunk_id": "19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901",
+            "source": "data/corpus/incident_response.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.10729,
+            "excerpt": "Incident Response Runbook A severity P1 incident is one that causes a complete outage of a customer-facing production service or a confirmed material security breach. The on-call engineer must acknowledge a P1 alert within 15 minutes and assign an Incident Commander. The Incident Commander coordinates responders and owns the decision log in the incident chan"
+          },
+          {
+            "chunk_id": "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a",
+            "source": "data/corpus/benefits.html",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.07766,
+            "excerpt": "People Benefits People Benefits Handbook Each employee receives an annual wellbeing allowance of $750. Eligible expenses include fitness, mindfulness programs, and ergonomic equipment. Claims must be submitted by December 15. New parents receive 16 weeks of paid parental leave. Remote employees can claim a one-time $500 home-office equipment stipend after co"
+          }
+        ],
+        "metrics": {
+          "retrieval_ms": 45.36,
+          "generation_ms": 4807.43,
+          "total_ms": 4852.92,
+          "retrieved_chunk_count": 5,
+          "prompt_tokens": 827,
+          "completion_tokens": 263,
+          "total_tokens": 1090,
+          "generator_model": "gpt-5-mini"
+        }
+      },
+      "retrieved_ids": [
+        "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+        "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+        "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+        "19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901",
+        "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a"
+      ],
+      "relevant_chunk_ids": [
+        "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923"
+      ],
+      "metrics": {
+        "id": "q19",
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "context_precision": 0.2,
+        "em": 0.0,
+        "f1": 0.1904761904761905
+      },
+      "judge": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "rationale": "The answer exactly matches the retrieved evidence (CHUNK e9402048...), which states: 'On a verified deletion request, user profile data is removed from active systems within 30 days unless a legal hold applies.' Therefore the claim is fully supported and directly answers the question."
+      }
+    },
+    {
+      "id": "q20",
+      "question": "What endpoint reports production API health?",
+      "relevant_source": "deployment.html",
+      "gold_answers": [
+        "/health"
+      ],
+      "source_type": "html",
+      "response": {
+        "answer": "The production API health endpoint is /health [CHUNK 99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0].",
+        "no_relevant_context": false,
+        "citations": [
+          {
+            "chunk_id": "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0",
+            "source": "data/corpus/deployment.html",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.62452,
+            "excerpt": "Platform Deployment Guide Platform Deployment Guide The production API health endpoint is /health . The API autoscaler adds capacity when average CPU utilization exceeds 65 percent for five minutes. All new releases use blue-green deployment. During a blue-green release, traffic moves to the new environment only after smoke tests pass. Roll back to the previ"
+          },
+          {
+            "chunk_id": "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+            "source": "data/corpus/vendor_management.pdf",
+            "page": 1,
+            "chunk_index": 0,
+            "score": 0.28807,
+            "excerpt": "Vendor Management Standard Vendors that process confidential data require a security review before onboarding. Critical vendors must provide an annual SOC 2 Type II report or equivalent evidence. The procurement owner reviews vendor risk at least once every 12 months. Contracts must include a 30-day breach-notification obligation and a data-return clause."
+          },
+          {
+            "chunk_id": "19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901",
+            "source": "data/corpus/incident_response.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.22787,
+            "excerpt": "Incident Response Runbook A severity P1 incident is one that causes a complete outage of a customer-facing production service or a confirmed material security breach. The on-call engineer must acknowledge a P1 alert within 15 minutes and assign an Incident Commander. The Incident Commander coordinates responders and owns the decision log in the incident chan"
+          },
+          {
+            "chunk_id": "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+            "source": "data/corpus/security_policy.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.12687,
+            "excerpt": "Identity and Access Policy All workforce members must use multi-factor authentication for company systems. Passwords must contain at least 12 characters and may not be shared. Shared accounts are prohibited; approved service accounts must have an owner recorded in the access register. Session tokens expire after eight hours of inactivity. Privileged access i"
+          },
+          {
+            "chunk_id": "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a",
+            "source": "data/corpus/benefits.html",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.11375,
+            "excerpt": "People Benefits People Benefits Handbook Each employee receives an annual wellbeing allowance of $750. Eligible expenses include fitness, mindfulness programs, and ergonomic equipment. Claims must be submitted by December 15. New parents receive 16 weeks of paid parental leave. Remote employees can claim a one-time $500 home-office equipment stipend after co"
+          }
+        ],
+        "metrics": {
+          "retrieval_ms": 15.15,
+          "generation_ms": 3044.43,
+          "total_ms": 3059.69,
+          "retrieved_chunk_count": 5,
+          "prompt_tokens": 818,
+          "completion_tokens": 121,
+          "total_tokens": 939,
+          "generator_model": "gpt-5-mini"
+        }
+      },
+      "retrieved_ids": [
+        "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0",
+        "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+        "19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901",
+        "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+        "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a"
+      ],
+      "relevant_chunk_ids": [
+        "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0"
+      ],
+      "metrics": {
+        "id": "q20",
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "context_precision": 0.2,
+        "em": 0.0,
+        "f1": 0.2857142857142857
+      },
+      "judge": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "rationale": "The provided evidence chunk explicitly states \"The production API health endpoint is /health,\" which directly and fully supports the answer."
+      }
+    },
+    {
+      "id": "q21",
+      "question": "At what CPU utilization does the API autoscaler add capacity?",
+      "relevant_source": "deployment.html",
+      "gold_answers": [
+        "65 percent"
+      ],
+      "source_type": "html",
+      "response": {
+        "answer": "The API autoscaler adds capacity when average CPU utilization exceeds 65 percent for five minutes [CHUNK 99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0].",
+        "no_relevant_context": false,
+        "citations": [
+          {
+            "chunk_id": "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0",
+            "source": "data/corpus/deployment.html",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.52374,
+            "excerpt": "Platform Deployment Guide Platform Deployment Guide The production API health endpoint is /health . The API autoscaler adds capacity when average CPU utilization exceeds 65 percent for five minutes. All new releases use blue-green deployment. During a blue-green release, traffic moves to the new environment only after smoke tests pass. Roll back to the previ"
+          },
+          {
+            "chunk_id": "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+            "source": "data/corpus/security_policy.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.1328,
+            "excerpt": "Identity and Access Policy All workforce members must use multi-factor authentication for company systems. Passwords must contain at least 12 characters and may not be shared. Shared accounts are prohibited; approved service accounts must have an owner recorded in the access register. Session tokens expire after eight hours of inactivity. Privileged access i"
+          },
+          {
+            "chunk_id": "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f",
+            "source": "data/corpus/pricing.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.08211,
+            "excerpt": "Collaboration Product Price Guide The Team plan costs $24 per seat per month when billed annually. It includes shared workspaces, standard support, and up to 25 projects. The Business plan costs $44 per seat per month when billed annually. Business adds single sign-on, audit exports, and unlimited projects. Customers paying annually receive a 20 percent disc"
+          },
+          {
+            "chunk_id": "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+            "source": "data/corpus/data_retention.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.07913,
+            "excerpt": "Data Retention Standard Application logs are retained for 30 days in the central logging platform. Encrypted production database backups are retained for 35 days. Backup restore tests are performed every quarter by the platform team. On a verified deletion request, user profile data is removed from active systems within 30 days unless a legal hold applies. S"
+          },
+          {
+            "chunk_id": "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+            "source": "data/corpus/vendor_management.pdf",
+            "page": 1,
+            "chunk_index": 0,
+            "score": 0.05298,
+            "excerpt": "Vendor Management Standard Vendors that process confidential data require a security review before onboarding. Critical vendors must provide an annual SOC 2 Type II report or equivalent evidence. The procurement owner reviews vendor risk at least once every 12 months. Contracts must include a 30-day breach-notification obligation and a data-return clause."
+          }
+        ],
+        "metrics": {
+          "retrieval_ms": 22.2,
+          "generation_ms": 4729.12,
+          "total_ms": 4751.44,
+          "retrieved_chunk_count": 5,
+          "prompt_tokens": 818,
+          "completion_tokens": 258,
+          "total_tokens": 1076,
+          "generator_model": "gpt-5-mini"
+        }
+      },
+      "retrieved_ids": [
+        "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0",
+        "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+        "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f",
+        "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+        "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870"
+      ],
+      "relevant_chunk_ids": [
+        "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0"
+      ],
+      "metrics": {
+        "id": "q21",
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "context_precision": 0.2,
+        "em": 0.0,
+        "f1": 0.25
+      },
+      "judge": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "rationale": "The cited evidence (CHUNK 99380d5b...) explicitly states: \"The API autoscaler adds capacity when average CPU utilization exceeds 65 percent for five minutes.\" The answer exactly matches this sentence, so all material claims are supported and it directly answers the question."
+      }
+    },
+    {
+      "id": "q22",
+      "question": "What deployment pattern is used for new releases?",
+      "relevant_source": "deployment.html",
+      "gold_answers": [
+        "blue-green"
+      ],
+      "source_type": "html",
+      "response": {
+        "answer": "All new releases use a blue-green deployment pattern [CHUNK 99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0].",
+        "no_relevant_context": false,
+        "citations": [
+          {
+            "chunk_id": "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0",
+            "source": "data/corpus/deployment.html",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.41724,
+            "excerpt": "Platform Deployment Guide Platform Deployment Guide The production API health endpoint is /health . The API autoscaler adds capacity when average CPU utilization exceeds 65 percent for five minutes. All new releases use blue-green deployment. During a blue-green release, traffic moves to the new environment only after smoke tests pass. Roll back to the previ"
+          },
+          {
+            "chunk_id": "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+            "source": "data/corpus/vendor_management.pdf",
+            "page": 1,
+            "chunk_index": 0,
+            "score": 0.17889,
+            "excerpt": "Vendor Management Standard Vendors that process confidential data require a security review before onboarding. Critical vendors must provide an annual SOC 2 Type II report or equivalent evidence. The procurement owner reviews vendor risk at least once every 12 months. Contracts must include a 30-day breach-notification obligation and a data-return clause."
+          },
+          {
+            "chunk_id": "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+            "source": "data/corpus/data_retention.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.11895,
+            "excerpt": "Data Retention Standard Application logs are retained for 30 days in the central logging platform. Encrypted production database backups are retained for 35 days. Backup restore tests are performed every quarter by the platform team. On a verified deletion request, user profile data is removed from active systems within 30 days unless a legal hold applies. S"
+          },
+          {
+            "chunk_id": "19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901",
+            "source": "data/corpus/incident_response.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.10736,
+            "excerpt": "Incident Response Runbook A severity P1 incident is one that causes a complete outage of a customer-facing production service or a confirmed material security breach. The on-call engineer must acknowledge a P1 alert within 15 minutes and assign an Incident Commander. The Incident Commander coordinates responders and owns the decision log in the incident chan"
+          },
+          {
+            "chunk_id": "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f",
+            "source": "data/corpus/pricing.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.04764,
+            "excerpt": "Collaboration Product Price Guide The Team plan costs $24 per seat per month when billed annually. It includes shared workspaces, standard support, and up to 25 projects. The Business plan costs $44 per seat per month when billed annually. Business adds single sign-on, audit exports, and unlimited projects. Customers paying annually receive a 20 percent disc"
+          }
+        ],
+        "metrics": {
+          "retrieval_ms": 18.04,
+          "generation_ms": 8778.99,
+          "total_ms": 8797.17,
+          "retrieved_chunk_count": 5,
+          "prompt_tokens": 831,
+          "completion_tokens": 250,
+          "total_tokens": 1081,
+          "generator_model": "gpt-5-mini"
+        }
+      },
+      "retrieved_ids": [
+        "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0",
+        "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+        "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+        "19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901",
+        "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f"
+      ],
+      "relevant_chunk_ids": [
+        "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0"
+      ],
+      "metrics": {
+        "id": "q22",
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "context_precision": 0.2,
+        "em": 0.0,
+        "f1": 0.25
+      },
+      "judge": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "rationale": "The retrieved CHUNK (99380d5b...) explicitly states \u201cAll new releases use blue-green deployment\u201d and further describes the process (traffic moves to the new environment only after smoke tests). The answer exactly matches the supported statement and there is no contradictory evidence in the other chunks."
+      }
+    },
+    {
+      "id": "q23",
+      "question": "Who is the company CEO?",
+      "expected_no_context": true,
+      "response": {
+        "answer": "I don\u2019t have relevant context in the indexed corpus to answer that question. Please ingest a source that covers it or broaden the metadata filter.",
+        "no_relevant_context": true,
+        "citations": [
+          {
+            "chunk_id": "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f",
+            "source": "data/corpus/pricing.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.10529,
+            "excerpt": "Collaboration Product Price Guide The Team plan costs $24 per seat per month when billed annually. It includes shared workspaces, standard support, and up to 25 projects. The Business plan costs $44 per seat per month when billed annually. Business adds single sign-on, audit exports, and unlimited projects. Customers paying annually receive a 20 percent disc"
+          },
+          {
+            "chunk_id": "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+            "source": "data/corpus/vendor_management.pdf",
+            "page": 1,
+            "chunk_index": 0,
+            "score": 0.08469,
+            "excerpt": "Vendor Management Standard Vendors that process confidential data require a security review before onboarding. Critical vendors must provide an annual SOC 2 Type II report or equivalent evidence. The procurement owner reviews vendor risk at least once every 12 months. Contracts must include a 30-day breach-notification obligation and a data-return clause."
+          },
+          {
+            "chunk_id": "19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901",
+            "source": "data/corpus/incident_response.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.07687,
+            "excerpt": "Incident Response Runbook A severity P1 incident is one that causes a complete outage of a customer-facing production service or a confirmed material security breach. The on-call engineer must acknowledge a P1 alert within 15 minutes and assign an Incident Commander. The Incident Commander coordinates responders and owns the decision log in the incident chan"
+          },
+          {
+            "chunk_id": "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0",
+            "source": "data/corpus/deployment.html",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.07541,
+            "excerpt": "Platform Deployment Guide Platform Deployment Guide The production API health endpoint is /health . The API autoscaler adds capacity when average CPU utilization exceeds 65 percent for five minutes. All new releases use blue-green deployment. During a blue-green release, traffic moves to the new environment only after smoke tests pass. Roll back to the previ"
+          },
+          {
+            "chunk_id": "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a",
+            "source": "data/corpus/benefits.html",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.05426,
+            "excerpt": "People Benefits People Benefits Handbook Each employee receives an annual wellbeing allowance of $750. Eligible expenses include fitness, mindfulness programs, and ergonomic equipment. Claims must be submitted by December 15. New parents receive 16 weeks of paid parental leave. Remote employees can claim a one-time $500 home-office equipment stipend after co"
+          }
+        ],
+        "metrics": {
+          "retrieval_ms": 16.6,
+          "generation_ms": 0.0,
+          "total_ms": 16.72,
+          "retrieved_chunk_count": 5,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "generator_model": null
+        }
+      },
+      "retrieved_ids": [
+        "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f",
+        "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+        "19956f9fb6f4711d69901c2f4e4520453ebca8d830befe1654448602ad581901",
+        "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0",
+        "a1e5a9e617e53744822ab385807b03db0c535aa3fa07bba53521a2bab9245b1a"
+      ],
+      "judge": null
+    },
+    {
+      "id": "q24",
+      "question": "What is the company stock price today?",
+      "expected_no_context": true,
+      "response": {
+        "answer": "I don\u2019t have relevant context in the indexed corpus to answer that question. Please ingest a source that covers it or broaden the metadata filter.",
+        "no_relevant_context": true,
+        "citations": [
+          {
+            "chunk_id": "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f",
+            "source": "data/corpus/pricing.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.2247,
+            "excerpt": "Collaboration Product Price Guide The Team plan costs $24 per seat per month when billed annually. It includes shared workspaces, standard support, and up to 25 projects. The Business plan costs $44 per seat per month when billed annually. Business adds single sign-on, audit exports, and unlimited projects. Customers paying annually receive a 20 percent disc"
+          },
+          {
+            "chunk_id": "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+            "source": "data/corpus/vendor_management.pdf",
+            "page": 1,
+            "chunk_index": 0,
+            "score": 0.12957,
+            "excerpt": "Vendor Management Standard Vendors that process confidential data require a security review before onboarding. Critical vendors must provide an annual SOC 2 Type II report or equivalent evidence. The procurement owner reviews vendor risk at least once every 12 months. Contracts must include a 30-day breach-notification obligation and a data-return clause."
+          },
+          {
+            "chunk_id": "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0",
+            "source": "data/corpus/deployment.html",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.08254,
+            "excerpt": "Platform Deployment Guide Platform Deployment Guide The production API health endpoint is /health . The API autoscaler adds capacity when average CPU utilization exceeds 65 percent for five minutes. All new releases use blue-green deployment. During a blue-green release, traffic moves to the new environment only after smoke tests pass. Roll back to the previ"
+          },
+          {
+            "chunk_id": "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+            "source": "data/corpus/data_retention.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.06525,
+            "excerpt": "Data Retention Standard Application logs are retained for 30 days in the central logging platform. Encrypted production database backups are retained for 35 days. Backup restore tests are performed every quarter by the platform team. On a verified deletion request, user profile data is removed from active systems within 30 days unless a legal hold applies. S"
+          },
+          {
+            "chunk_id": "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c",
+            "source": "data/corpus/security_policy.md",
+            "page": null,
+            "chunk_index": 0,
+            "score": 0.06111,
+            "excerpt": "Identity and Access Policy All workforce members must use multi-factor authentication for company systems. Passwords must contain at least 12 characters and may not be shared. Shared accounts are prohibited; approved service accounts must have an owner recorded in the access register. Session tokens expire after eight hours of inactivity. Privileged access i"
+          }
+        ],
+        "metrics": {
+          "retrieval_ms": 16.52,
+          "generation_ms": 0.0,
+          "total_ms": 16.64,
+          "retrieved_chunk_count": 5,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "generator_model": null
+        }
+      },
+      "retrieved_ids": [
+        "bbcc4604c356c1fca6c1fcc75926d0b625c6101170007e7846997e7290ad859f",
+        "95283bc98d7968a08b523e4a76bc53780bea8cadd63673f7e057441088b20870",
+        "99380d5b36283b30ccd1db2f39989638355363a97e673c455efbd5ddf2d886d0",
+        "e940204860a280f6d12ba9a90b5bd07f622f01bc83496aa7fe2e086dec36e923",
+        "9f90bf109c5535a4b4a0cc9bc7ffa0e4adaadcdb7e154330cc98527d33b3936c"
+      ],
+      "judge": null
+    }
+  ]
+}

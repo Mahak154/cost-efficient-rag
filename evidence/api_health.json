@@ -1,0 +1,1 @@
+{"status":"ok","store":"LanceDB (embedded/local)","embedding_model":"sentence-transformers/all-MiniLM-L6-v2","embedding_dimension":384,"table_row_count":7,"details":{"db_uri":"./data/lancedb","table_name":"chunks"}}

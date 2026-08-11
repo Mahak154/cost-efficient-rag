@@ -1,0 +1,16 @@
+INFO:     Started server process [3374]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:39928 - "GET /health HTTP/1.1" 200 OK
+2026-08-11 15:23:09,959 INFO sentence_transformers.SentenceTransformer Use pytorch device_name: cpu
+2026-08-11 15:23:09,959 INFO sentence_transformers.SentenceTransformer Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2026-08-11 15:23:15,553 INFO httpx HTTP Request: POST https://api.manus.im/api/llm-proxy/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-11 15:23:15,560 INFO rag.service rag_query_metrics={"timestamp_utc": "2026-08-11T15:23:15.560169+00:00", "question_chars": 39, "source_type_filter": "html", "no_relevant_context": false, "retrieval_ms": 1044.26, "generation_ms": 4559.14, "total_ms": 5603.55, "retrieved_chunk_count": 2, "prompt_tokens": 375, "completion_tokens": 251, "total_tokens": 626, "generator_model": "gpt-5-mini"}
+INFO:     127.0.0.1:39944 - "POST /query HTTP/1.1" 200 OK
+2026-08-11 15:23:22,306 INFO rag.service rag_query_metrics={"timestamp_utc": "2026-08-11T15:23:22.306061+00:00", "question_chars": 23, "source_type_filter": null, "no_relevant_context": true, "retrieval_ms": 58.35, "generation_ms": 0.0, "total_ms": 58.52, "retrieved_chunk_count": 5, "prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0, "generator_model": null}
+INFO:     127.0.0.1:59684 - "POST /query HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [3374]
