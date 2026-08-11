@@ -1,0 +1,26 @@
+flowchart LR
+    subgraph Ingestion
+      A[PDF / HTML / Markdown] --> B[Parse and normalize]
+      B --> C[Token chunks<br/>180 tokens, 30 overlap]
+      C --> D[SHA-256 deterministic chunk ID]
+      D --> E[all-MiniLM-L6-v2<br/>384-d normalized embedding]
+      E --> F[(Embedded LanceDB<br/>vector + metadata)]
+      D --> F
+    end
+
+    subgraph Query
+      G[POST /query<br/>question, top_k, source_type] --> H[Embed question]
+      H --> I[Top-k cosine search]
+      F --> I
+      G --> J{Metadata filter?}
+      J -->|source_type=pdf/html/md| I
+      J -->|none| I
+      I --> K{Best score >= 0.35?}
+      K -->|No| L[Explicit no relevant context<br/>No LLM call]
+      K -->|Yes| M[Grounded LLM<br/>context only]
+      M --> N[Cited answer<br/>chunk IDs + excerpts]
+      L --> O[JSON response + metrics log]
+      N --> O
+    end
+
+    O --> P[JSONL telemetry<br/>retrieval/generation/total ms<br/>chunk count + token usage]
